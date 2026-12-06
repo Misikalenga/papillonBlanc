@@ -60,7 +60,7 @@ export function sanitizeContent(input: unknown): Content {
   const root = obj(input);
   const info = obj(root.info);
   const photos = obj(root.photos);
-  const fb = "/images/bar-lounge-wide.jpg";
+  const fb = "/images/bar-lounge-wide.webp";
 
   return {
     info: {

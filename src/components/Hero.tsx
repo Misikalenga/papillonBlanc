@@ -11,7 +11,7 @@ import Butterfly from "./Butterfly";
 const DURATION = 6000;
 
 export default function Hero({ slides, hoursShort }: { slides: Slide[]; hoursShort: string }) {
-  const heroSlides = slides.length ? slides : [{ src: "/images/bar-lounge-wide.jpg", caption: "" }];
+  const heroSlides = slides.length ? slides : [{ src: "/images/bar-lounge-wide.webp", caption: "" }];
   const ref = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });

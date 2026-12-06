@@ -17,37 +17,37 @@ export const defaultContent: Content = {
   },
   photos: {
     heroSlides: [
-      { src: "/images/bar-lounge-wide.jpg", caption: "Le salon velours" },
-      { src: "/images/bar-comptoir.jpg", caption: "Le comptoir" },
-      { src: "/images/party-red.jpg", caption: "DJ sets du week-end" },
-      { src: "/images/bar-salon-rouge.jpg", caption: "Lumières rouges" },
+      { src: "/images/bar-lounge-wide.webp", caption: "Le salon velours" },
+      { src: "/images/bar-comptoir.webp", caption: "Le comptoir" },
+      { src: "/images/party-red.webp", caption: "DJ sets du week-end" },
+      { src: "/images/bar-salon-rouge.webp", caption: "Lumières rouges" },
     ],
-    experienceMain: "/images/bar-salon-rouge.jpg",
-    experienceSecondary: "/images/bar-comptoir.jpg",
-    venue: "/images/bar-lounge-wide.jpg",
+    experienceMain: "/images/bar-salon-rouge.webp",
+    experienceSecondary: "/images/bar-comptoir.webp",
+    venue: "/images/bar-lounge-wide.webp",
     venueSpots: true,
-    nuitBlanche: "/images/nuit-blanche.jpg",
-    reservation: "/images/bar-banquettes.jpg",
+    nuitBlanche: "/images/nuit-blanche.webp",
+    reservation: "/images/bar-banquettes.webp",
     gallery: [
-      { src: "/images/bar-lounge-wide.jpg", title: "Le salon", caption: "Velours & néons" },
-      { src: "/images/bar-etageres.jpg", title: "Le bar", caption: "Les étagères dorées" },
-      { src: "/images/sparklers.jpg", title: "Bottle service", caption: "Étincelles à table" },
-      { src: "/images/bar-banquettes.jpg", title: "Banquettes", caption: "Ambiance tamisée" },
+      { src: "/images/bar-lounge-wide.webp", title: "Le salon", caption: "Velours & néons" },
+      { src: "/images/bar-etageres.webp", title: "Le bar", caption: "Les étagères dorées" },
+      { src: "/images/sparklers.webp", title: "Bottle service", caption: "Étincelles à table" },
+      { src: "/images/bar-banquettes.webp", title: "Banquettes", caption: "Ambiance tamisée" },
       { src: "/images/soiree-bouteilles.webp", title: "Red light", caption: "Après minuit" },
       { src: "/images/soiree-amis.webp", title: "Santé", caption: "Entre amis" },
     ],
   },
   nights: [
     { id: "n1", day: "Mercredi", title: "Afterwork", text: "On trinque à la fin de journée. Happy hour sur les classiques.", image: "/images/soiree-amis.webp" },
-    { id: "n2", day: "Jeudi", title: "Velvet", text: "Soul, R&B et cocktails signature à la lueur des bougies.", image: "/images/cocktails.jpg" },
-    { id: "n3", day: "Vendredi", title: "Red Room", text: "DJ set lounge to club. Lumières rouges, basses chaudes.", image: "/images/party-red.jpg" },
-    { id: "n4", day: "Samedi", title: "Nuit Blanche", text: "La soirée signature. Dress code : une touche de blanc.", image: "/images/nuit-blanche.jpg" },
+    { id: "n2", day: "Jeudi", title: "Velvet", text: "Soul, R&B et cocktails signature à la lueur des bougies.", image: "/images/cocktails.webp" },
+    { id: "n3", day: "Vendredi", title: "Red Room", text: "DJ set lounge to club. Lumières rouges, basses chaudes.", image: "/images/party-red.webp" },
+    { id: "n4", day: "Samedi", title: "Nuit Blanche", text: "La soirée signature. Dress code : une touche de blanc.", image: "/images/nuit-blanche.webp" },
   ],
   menu: [
     {
       id: "c1",
       name: "Signatures",
-      image: "/images/cocktail-pour.jpg",
+      image: "/images/cocktail-pour.webp",
       items: [
         { id: "i1", name: "Papillon Blanc", desc: "Gin, liqueur de sureau, citron, blanc d'œuf, fleur comestible", price: "13" },
         { id: "i2", name: "Red Room", desc: "Vodka, framboise, rose, citron, prosecco", price: "14" },
@@ -59,7 +59,7 @@ export const defaultContent: Content = {
     {
       id: "c2",
       name: "Classiques",
-      image: "/images/cocktails.jpg",
+      image: "/images/cocktails.webp",
       items: [
         { id: "i6", name: "Espresso Martini", desc: "Vodka, café, liqueur de café", price: "12" },
         { id: "i7", name: "Pornstar Martini", desc: "Vodka vanille, passion, shot de prosecco", price: "13" },
@@ -71,7 +71,7 @@ export const defaultContent: Content = {
     {
       id: "c3",
       name: "Bulles",
-      image: "/images/champagne.jpg",
+      image: "/images/champagne.webp",
       items: [
         { id: "i11", name: "Prosecco", desc: "Verre", price: "8" },
         { id: "i12", name: "Champagne brut", desc: "Verre", price: "12" },
@@ -82,7 +82,7 @@ export const defaultContent: Content = {
     {
       id: "c4",
       name: "Sans alcool",
-      image: "/images/bartender.jpg",
+      image: "/images/bartender.webp",
       items: [
         { id: "i15", name: "Chrysalide", desc: "Concombre, basilic, citron, tonic", price: "8" },
         { id: "i16", name: "Virgin Passion", desc: "Passion, vanille, ananas, citron vert", price: "8" },

@@ -62,8 +62,8 @@ export async function uploadImageAction(formData: FormData): Promise<{ ok: boole
     // rotate() applique l'orientation EXIF (photos iPhone) puis les métadonnées sont retirées.
     output = await sharp(input, { failOn: "error" })
       .rotate()
-      .resize({ width: 2200, height: 2200, fit: "inside", withoutEnlargement: true })
-      .jpeg({ quality: 80, mozjpeg: true })
+      .resize({ width: 1920, height: 1920, fit: "inside", withoutEnlargement: true }) // HD
+      .webp({ quality: 78 })
       .toBuffer();
   } catch (e) {
     console.error("[admin] image decode failed", e);
@@ -71,7 +71,7 @@ export async function uploadImageAction(formData: FormData): Promise<{ ok: boole
   }
   try {
     await fs.mkdir(UPLOAD_DIR, { recursive: true });
-    const name = `${randomUUID()}.jpg`;
+    const name = `${randomUUID()}.webp`;
     await fs.writeFile(path.join(UPLOAD_DIR, name), output);
     return { ok: true, url: `/media/${name}` };
   } catch (e) {

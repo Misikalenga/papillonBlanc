@@ -13,7 +13,7 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 const uid = () => Math.random().toString(36).slice(2, 10);
-const DEFAULT_IMG = "/images/bar-lounge-wide.jpg";
+const DEFAULT_IMG = "/images/bar-lounge-wide.webp";
 
 function move<T>(list: T[], i: number, dir: -1 | 1): T[] {
   const j = i + dir;

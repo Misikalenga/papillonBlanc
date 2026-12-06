@@ -35,7 +35,7 @@ Un espace protégé par mot de passe permet de modifier sans toucher au code :
 - **Infos pratiques** : horaires, téléphone, e-mail, Instagram, Facebook
 
 Les modifications sont visibles sur le site dès l'enregistrement. Les photos envoyées sont redressées
-(orientation iPhone), redimensionnées (2200 px max) et compressées automatiquement.
+(orientation iPhone), redimensionnées en HD (1920 px max) et converties en WebP automatiquement.
 
 ### Configuration
 
@@ -70,10 +70,10 @@ Le plus simple : importer le dépôt sur [Vercel](https://vercel.com/new).
 
 ## Photos
 
-Photos réelles du bar : `public/images/bar-*.jpg` (accueil, L'expérience, Le lieu, galerie, réservation).
+Photos réelles du bar : `public/images/bar-*.webp` (accueil, L'expérience, Le lieu, galerie, réservation).
 
 
 Photos d'illustration issues d'[Unsplash](https://unsplash.com/license) (libres d'utilisation) : Alex Voulgaris, Pim Myten, ysla oliveira,
 Shalom Ejiofor, Louis Hansel, Khanh Do, M.S. Meeuwesen, Kateryna Hliznitsova, Alexander Naglestad,
 Aleksandr Popov, tommao wang, Yanhao Fang.
-À remplacer idéalement par de vraies photos du bar (mêmes noms de fichiers dans `public/images`).
+À remplacer idéalement par de vraies photos du bar (WebP, 1920 px max, dans `public/images`).
