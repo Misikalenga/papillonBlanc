@@ -19,7 +19,7 @@ Built with **Next.js (App Router) · React · TypeScript · Framer Motion · Len
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run dev     # http://localhost:3005
 npm run build && npm start
 ```
 
