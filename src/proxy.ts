@@ -5,8 +5,11 @@ import { SESSION_COOKIE, verifyToken } from "@/lib/token";
  *  (Chaque action d'écriture revérifie la session côté serveur.) */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname.startsWith("/admin/login")) return NextResponse.next();
   const ok = await verifyToken(request.cookies.get(SESSION_COOKIE)?.value);
+  // Déjà connecté : la page de connexion renvoie directement vers l'admin.
+  if (pathname.startsWith("/admin/login")) {
+    return ok ? NextResponse.redirect(new URL("/admin", request.url)) : NextResponse.next();
+  }
   if (!ok) return NextResponse.redirect(new URL("/admin/login", request.url));
   return NextResponse.next();
 }

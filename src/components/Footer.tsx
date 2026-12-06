@@ -10,7 +10,9 @@ export default function Footer() {
       <div className="container footer-row">
         <div className="footer-brand">
           <Butterfly size={28} speed={6} delay={1} />
-          <span>© {new Date().getFullYear()} {site.name} · Liège</span>
+          <a href="/admin/login" className="footer-admin">
+            © {new Date().getFullYear()} {site.name} · Liège
+          </a>
         </div>
         <span className="muted">{site.address.street}, {site.address.city}</span>
         <a href="#accueil">Retour en haut ↑</a>
