@@ -75,5 +75,5 @@ Photos réelles du bar : `public/images/bar-*.jpg` (accueil, L'expérience, Le l
 
 Photos d'illustration issues d'[Unsplash](https://unsplash.com/license) (libres d'utilisation) : Alex Voulgaris, Pim Myten, ysla oliveira,
 Shalom Ejiofor, Louis Hansel, Khanh Do, M.S. Meeuwesen, Kateryna Hliznitsova, Alexander Naglestad,
-Aleksandr Popov, tommao wang, Yanhao Fang .
+Aleksandr Popov, tommao wang, Yanhao Fang.
 À remplacer idéalement par de vraies photos du bar (mêmes noms de fichiers dans `public/images`).
