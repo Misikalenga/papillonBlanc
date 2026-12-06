@@ -60,7 +60,7 @@ export default function Reservation() {
   return (
     <section id="reservation" className="section resa">
       <div className="resa-bg" aria-hidden="true">
-        <Image src="/images/lounge-candles.jpg" alt="" fill sizes="100vw" />
+        <Image src="/images/bar-banquettes.jpg" alt="" fill sizes="100vw" />
       </div>
       <div className="container split reverse">
         <div>

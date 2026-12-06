@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Experience from "@/components/Experience";
+import Venue from "@/components/Venue";
 import Nights from "@/components/Nights";
 import Menu from "@/components/Menu";
 import NuitBlanche from "@/components/NuitBlanche";
@@ -20,6 +21,7 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Experience />
+        <Venue />
         <Nights />
         <NuitBlanche />
         <Menu />

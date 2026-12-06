@@ -1520,3 +1520,135 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ───── Le lieu (photo réelle + points) ───── */
+.venue {
+  padding-top: 0;
+}
+.venue-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 4rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+.venue-head .muted {
+  margin: 0 0 2rem;
+}
+.venue-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: 88vh;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 50px 120px -50px rgba(196, 18, 63, 0.7);
+}
+.venue-img {
+  position: absolute;
+  inset: 0;
+}
+.venue-img img {
+  object-fit: cover;
+}
+.venue-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 6, 7, 0) 60%, rgba(10, 6, 7, 0.6));
+  pointer-events: none;
+}
+.venue-tag {
+  position: absolute;
+  left: 1.4rem;
+  bottom: 1.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: rgba(10, 6, 7, 0.55);
+  backdrop-filter: blur(6px);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.spot {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 0;
+  background: none;
+  padding: 0;
+  z-index: 2;
+}
+.spot-dot {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 45, 85, 0.6), 0 0 18px var(--rose);
+  transition: transform 0.3s var(--ease);
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--rose);
+  animation: spot-pulse 2s ease-out infinite;
+}
+.spot:hover .spot-dot,
+.spot.is-active .spot-dot {
+  transform: scale(1.3);
+}
+@keyframes spot-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.spot-tip {
+  position: absolute;
+  left: 44px;
+  top: 50%;
+  translate: 0 -50%;
+  width: max-content;
+  max-width: 230px;
+  text-align: left;
+  background: rgba(10, 6, 7, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  pointer-events: none;
+}
+.spot-tip.left {
+  left: auto;
+  right: 44px;
+}
+.spot-tip strong {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--gold-bright);
+}
+.spot-tip em {
+  font-style: normal;
+  font-size: 0.82rem;
+  color: #e4d6d0;
+}
+@media (max-width: 860px) {
+  .venue-head {
+    grid-template-columns: 1fr;
+  }
+  .spot-tip {
+    max-width: 170px;
+  }
+}

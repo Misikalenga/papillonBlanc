@@ -41,6 +41,9 @@ Le plus simple : importer le dépôt sur [Vercel](https://vercel.com/new).
 
 ## Photos
 
+Photos réelles du bar : `public/images/bar-*.jpg` (accueil, L'expérience, Le lieu, galerie, réservation).
+
+
 Photos d'illustration issues d'[Unsplash](https://unsplash.com/license) (libres d'utilisation) : Alex Voulgaris, Pim Myten, ysla oliveira,
 Shalom Ejiofor, Louis Hansel, Khanh Do, Desiray Green, M.S. Meeuwesen, Kateryna Hliznitsova, Alexander Naglestad,
 Aleksandr Popov, tommao wang, Yanhao Fang, Efe Kurnaz.

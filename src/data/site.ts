@@ -33,16 +33,25 @@ export const site = {
 
 export const nav = [
   { href: "#experience", label: "L'expérience" },
+  { href: "#lieu", label: "Le lieu" },
   { href: "#soirees", label: "Les soirées" },
   { href: "#carte", label: "La carte" },
   { href: "#contact", label: "Accès" },
 ];
 
 export const heroSlides = [
-  { src: "/images/hero-bar.jpg", caption: "Cocktails & regards" },
+  { src: "/images/bar-lounge-wide.jpg", caption: "Le salon velours" },
+  { src: "/images/bar-comptoir.jpg", caption: "Le comptoir" },
   { src: "/images/party-red.jpg", caption: "DJ sets du week-end" },
-  { src: "/images/lounge-red.jpg", caption: "Lumières tamisées" },
-  { src: "/images/sparklers.jpg", caption: "Bouteilles & étincelles" },
+  { src: "/images/bar-salon-rouge.jpg", caption: "Lumières rouges" },
+];
+
+// Points interactifs sur la photo du lieu (x / y en % de l'image)
+export const venueSpots = [
+  { x: 9, y: 34, title: "Le léopard doré", text: "Notre mascotte veille sur le salon." },
+  { x: 44, y: 48, title: "La cage dorée", text: "Le coin le plus photographié du bar." },
+  { x: 83, y: 71, title: "Banquettes velours", text: "Pour les tables, les groupes et le bottle service." },
+  { x: 72, y: 43, title: "Lumières & son", text: "Néons rouges, lasers et DJ le week-end." },
 ];
 
 export const marquee = ["Cocktails signature", "Champagne", "DJ sets", "Nuits sensuelles", "Afterwork", "Le Carré"];
@@ -141,12 +150,12 @@ export const menu: Record<string, { image: string; items: MenuItem[] }> = {
 };
 
 export const gallery = [
-  { src: "/images/bar-crowd.jpg", title: "Le bar", caption: "Là où tout commence" },
+  { src: "/images/bar-lounge-wide.jpg", title: "Le salon", caption: "Velours & néons" },
+  { src: "/images/bar-etageres.jpg", title: "Le bar", caption: "Les étagères dorées" },
   { src: "/images/sparklers.jpg", title: "Bottle service", caption: "Étincelles à table" },
-  { src: "/images/bar-gold.jpg", title: "Le comptoir", caption: "Mixologie" },
+  { src: "/images/bar-banquettes.jpg", title: "Banquettes", caption: "Ambiance tamisée" },
   { src: "/images/neon.jpg", title: "Red light", caption: "Après minuit" },
   { src: "/images/toast.jpg", title: "Santé", caption: "Entre amis" },
-  { src: "/images/lounge-candles.jpg", title: "Le lounge", caption: "À la bougie" },
 ];
 
 export const guestOptions = ["À définir", "1–4", "5–10", "11–20", "20+"];

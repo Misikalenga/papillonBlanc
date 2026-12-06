@@ -51,11 +51,11 @@ export default function Experience() {
         <div className="collage">
           <motion.div className="collage-big" style={{ y: yBig }}>
             <motion.div className="img-wrap" style={{ scale: scaleImg }}>
-              <Image src="/images/lounge-red.jpg" alt="Le lounge baigné de lumière rouge" fill sizes="(max-width: 860px) 90vw, 40vw" />
+              <Image src="/images/bar-salon-rouge.jpg" alt="Le salon du Papillon Blanc : banquettes en velours rouge et néons" fill sizes="(max-width: 860px) 90vw, 40vw" />
             </motion.div>
           </motion.div>
           <motion.div className="collage-small" style={{ y: ySmall }}>
-            <Image src="/images/cocktail-pour.jpg" alt="Un cocktail versé au comptoir" fill sizes="(max-width: 860px) 50vw, 20vw" />
+            <Image src="/images/bar-comptoir.jpg" alt="Le comptoir du Papillon Blanc, verres suspendus et ampoules dorées" fill sizes="(max-width: 860px) 50vw, 20vw" />
           </motion.div>
           <Badge text="Le Papillon Blanc ✦ Lounge bar ✦ Liège ✦ " className="collage-badge" />
         </div>
