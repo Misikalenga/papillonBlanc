@@ -310,6 +310,12 @@ button {
   transition: background 0.5s, border-color 0.5s;
   border-bottom: 1px solid transparent;
 }
+.nav.is-open {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: transparent !important;
+}
 .nav.is-scrolled {
   background: rgba(10, 6, 7, 0.75);
   backdrop-filter: blur(14px);
@@ -416,14 +422,27 @@ button {
 .mobile-menu {
   position: fixed;
   inset: 0;
-  background: radial-gradient(120% 80% at 100% 0%, var(--wine), var(--bg) 60%);
+  z-index: 45; /* sous la barre (50) : logo et burger restent visibles */
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 0 var(--pad);
+}
+.mm-bg {
+  position: absolute;
+  inset: 0;
+  transform-origin: top center;
+  will-change: transform;
+  background: radial-gradient(120% 80% at 100% 0%, var(--wine), var(--bg) 60%);
+}
+.mm-links {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   gap: 0.4rem;
 }
 .mobile-menu a {
+  will-change: transform, opacity;
   font-family: var(--serif);
   font-size: clamp(2.4rem, 10vw, 3.6rem);
   line-height: 1.15;
