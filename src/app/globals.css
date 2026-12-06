@@ -40,7 +40,6 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 ::selection {
   background: var(--rose);
@@ -1119,7 +1118,7 @@ button {
 
 /* Gallery */
 .gallery {
-  height: 340vh;
+  height: 300vh;
   position: relative;
   background: radial-gradient(60% 40% at 80% 50%, rgba(74, 11, 24, 0.5), transparent 70%), var(--bg-2);
 }
