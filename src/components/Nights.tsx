@@ -2,11 +2,13 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { nights, site } from "@/data/site";
+import type { Night } from "@/lib/types";
+
+const COUNT = ["Une nuit.", "Deux nuits.", "Trois nuits.", "Quatre nuits.", "Cinq nuits.", "Six nuits.", "Sept nuits."];
 import Reveal from "./Reveal";
 import SplitText from "./SplitText";
 
-function NightCard({ night, index }: { night: (typeof nights)[number]; index: number }) {
+function NightCard({ night, index }: { night: Night; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
@@ -38,7 +40,7 @@ function NightCard({ night, index }: { night: (typeof nights)[number]; index: nu
       <div className="night-shade" />
       <div className="night-body">
         <span className="num">
-          {night.n} / {night.day.toUpperCase()}
+          {String(index + 1).padStart(2, "0")} / {night.day.toUpperCase()}
         </span>
         <h3>{night.title}</h3>
         <p>{night.text}</p>
@@ -47,26 +49,28 @@ function NightCard({ night, index }: { night: (typeof nights)[number]; index: nu
   );
 }
 
-export default function Nights() {
+export default function Nights({ nights, hoursShort }: { nights: Night[]; hoursShort: string }) {
+  if (nights.length === 0) return null;
+  const days = [...new Set(nights.map((n) => n.day))].join(" · ");
   return (
     <section id="soirees" className="section section-alt">
       <div className="container">
         <div className="section-head">
           <Reveal>
-            <p className="eyebrow">Wednesday · Thursday · Friday · Saturday</p>
+            <p className="eyebrow">{days}</p>
           </Reveal>
           <h2 className="h2">
-            <SplitText text="Quatre nuits." />
+            <SplitText text={COUNT[nights.length - 1] ?? `${nights.length} nuits.`} />
             <br />
             <SplitText text="Mille tentations." delay={0.15} className="italic" />
           </h2>
           <Reveal delay={0.2}>
-            <p className="muted">{site.hoursShort}. Line-up, guests et dates spéciales annoncés sur nos réseaux.</p>
+            <p className="muted">{hoursShort}. Line-up, guests et dates spéciales annoncés sur nos réseaux.</p>
           </Reveal>
         </div>
         <div className="nights-grid">
           {nights.map((n, i) => (
-            <NightCard key={n.n} night={n} index={i} />
+            <NightCard key={n.id} night={n} index={i} />
           ))}
         </div>
       </div>

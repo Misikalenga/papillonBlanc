@@ -21,14 +21,43 @@ Built with **Next.js (App Router) · React · TypeScript · Framer Motion · Len
 
 ```bash
 npm install
-npm run dev     # http://localhost:3005
+npm run dev     # http://localhost:3005  (admin : /admin)
 npm run build && npm start
 ```
 
-## Modifier le contenu
+## Administration (`/admin`)
 
-Tout le contenu (horaires, carte, soirées, téléphone, réseaux sociaux…) est dans **`src/data/site.ts`**.
-Les éléments marqués `À CONFIRMER` sont des exemples à remplacer par les vraies infos.
+Un espace protégé par mot de passe permet de modifier sans toucher au code :
+
+- **Événements** : ajouter / supprimer / réordonner les soirées (jour, nom, description, photo)
+- **La carte** : catégories (avec photo) et articles (nom, description, prix)
+- **Photos** : diaporama d'accueil, photos des sections, galerie
+- **Infos pratiques** : horaires, téléphone, e-mail, Instagram, Facebook
+
+Les modifications sont visibles sur le site dès l'enregistrement. Les photos envoyées sont redressées
+(orientation iPhone), redimensionnées (2200 px max) et compressées automatiquement.
+
+### Configuration
+
+Copier `.env.example` en `.env.local` et renseigner :
+
+| Variable | Rôle |
+| --- | --- |
+| `ADMIN_PASSWORD` | mot de passe de l'admin |
+| `SESSION_SECRET` | clé secrète des sessions (32+ caractères, ex. `openssl rand -hex 32`) |
+| `DATA_DIR` | optionnel : dossier de stockage (défaut `./data`) |
+
+### Stockage
+
+- `data/content.json` : textes, soirées, carte, horaires (+ `content.backup.json` = version précédente)
+- `data/uploads/` : photos envoyées, servies via `/media/…`
+
+⚠️ Le dossier `data/` n'est pas dans git : **sauvegardez-le** sur le serveur. L'hébergement doit avoir un
+disque persistant (VPS, Railway / Render avec volume, etc.). Sur Vercel (disque en lecture seule), il faudrait
+brancher un stockage externe (Vercel Blob, S3…) à la place de `src/lib/content.ts`.
+
+Les valeurs par défaut (avant toute modification) sont dans `src/data/defaults.ts` ; les infos fixes
+(nom, adresse, navigation) dans `src/data/site.ts`.
 
 ## Réservations
 

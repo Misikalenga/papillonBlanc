@@ -2,14 +2,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { menu } from "@/data/site";
+import type { MenuCategory } from "@/lib/types";
 import Reveal from "./Reveal";
 import SplitText from "./SplitText";
 
-const tabs = Object.keys(menu);
-
-export default function Menu() {
-  const [active, setActive] = useState(tabs[0]);
+export default function Menu({ categories }: { categories: MenuCategory[] }) {
+  const [activeId, setActive] = useState(categories[0]?.id);
+  if (categories.length === 0) return null;
+  const current = categories.find((c) => c.id === activeId) ?? categories[0];
+  const active = current.id;
 
   return (
     <section id="carte" className="section">
@@ -36,27 +37,27 @@ export default function Menu() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
               >
-                <Image src={menu[active].image} alt={active} fill sizes="(max-width: 860px) 90vw, 40vw" />
+                <Image src={current.image} alt={current.name} fill sizes="(max-width: 860px) 90vw, 40vw" />
               </motion.div>
             </AnimatePresence>
-            <span className="menu-visual-label">{active}</span>
+            <span className="menu-visual-label">{current.name}</span>
           </Reveal>
 
           <div>
             <Reveal delay={0.1}>
               <div className="tabs" role="tablist">
-                {tabs.map((t) => (
+                {categories.map((c) => (
                   <button
-                    key={t}
+                    key={c.id}
                     role="tab"
-                    aria-selected={active === t}
-                    className={`tab ${active === t ? "is-active" : ""}`}
-                    onClick={() => setActive(t)}
+                    aria-selected={active === c.id}
+                    className={`tab ${active === c.id ? "is-active" : ""}`}
+                    onClick={() => setActive(c.id)}
                   >
-                    {active === t && (
+                    {active === c.id && (
                       <motion.span layoutId="tab-pill" className="tab-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                     )}
-                    <span className="tab-label">{t}</span>
+                    <span className="tab-label">{c.name}</span>
                   </button>
                 ))}
               </div>
@@ -75,9 +76,9 @@ export default function Menu() {
                     exit: { opacity: 0, y: -10, transition: { duration: 0.2 } },
                   }}
                 >
-                  {menu[active].items.map((item, i) => (
+                  {current.items.map((item, i) => (
                     <motion.li
-                      key={item.name + i}
+                      key={item.id}
                       className="menu-item"
                       variants={{
                         hidden: { opacity: 0, y: 24 },
@@ -87,7 +88,7 @@ export default function Menu() {
                       <div className="menu-row">
                         <h3>{item.name}</h3>
                         <span className="dots" />
-                        <span className="price">{item.price} €</span>
+                        {item.price && <span className="price">{item.price} €</span>}
                       </div>
                       <p>{item.desc}</p>
                     </motion.li>

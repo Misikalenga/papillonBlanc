@@ -28,7 +28,7 @@ function Chips({ name, options, value, onChange }: { name: string; options: stri
   );
 }
 
-export default function Reservation() {
+export default function Reservation({ background }: { background: string }) {
   const [guests, setGuests] = useState(guestOptions[0]);
   const [type, setType] = useState(requestTypes[0]);
   const [status, setStatus] = useState<Status>("idle");
@@ -60,7 +60,7 @@ export default function Reservation() {
   return (
     <section id="reservation" className="section resa">
       <div className="resa-bg" aria-hidden="true">
-        <Image src="/images/bar-banquettes.jpg" alt="" fill sizes="100vw" />
+        <Image src={background} alt="" fill sizes="100vw" />
       </div>
       <div className="container split reverse">
         <div>

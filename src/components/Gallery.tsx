@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { gallery } from "@/data/site";
+import type { GalleryItem } from "@/lib/types";
 
-export default function Gallery() {
+export default function Gallery({ items: gallery }: { items: GalleryItem[] }) {
   const ref = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -18,7 +18,7 @@ export default function Gallery() {
     measure();
     addEventListener("resize", measure);
     return () => removeEventListener("resize", measure);
-  }, []);
+  }, [gallery.length]);
 
   const x = useTransform(scrollYProgress, [0.05, 0.95], [0, -distance]);
   const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
@@ -34,7 +34,7 @@ export default function Gallery() {
         </div>
         <motion.div className="gallery-track" ref={trackRef} style={{ x }}>
           {gallery.map((g, i) => (
-            <figure key={g.src} className={`g-card ${i % 2 ? "is-low" : ""}`}>
+            <figure key={i} className={`g-card ${i % 2 ? "is-low" : ""}`}>
               <div className="g-art">
                 <Image src={g.src} alt={g.title} fill sizes="(max-width: 860px) 75vw, 34vw" />
               </div>

@@ -10,3 +10,6 @@ next-env.d.ts
 
 # Photos originales (versions optimisées dans public/images)
 /IMG_*.jpeg
+
+# Contenu et photos modifiés depuis /admin (à sauvegarder sur le serveur)
+/data/

@@ -2,14 +2,16 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { heroSlides, site } from "@/data/site";
+import { site } from "@/data/site";
+import type { Slide } from "@/lib/types";
 import Bokeh from "./Bokeh";
 import SplitText from "./SplitText";
 import Butterfly from "./Butterfly";
 
 const DURATION = 6000;
 
-export default function Hero() {
+export default function Hero({ slides, hoursShort }: { slides: Slide[]; hoursShort: string }) {
+  const heroSlides = slides.length ? slides : [{ src: "/images/bar-lounge-wide.jpg", caption: "" }];
   const ref = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -18,9 +20,10 @@ export default function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   useEffect(() => {
+    if (heroSlides.length < 2) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % heroSlides.length), DURATION);
     return () => clearInterval(t);
-  }, []);
+  }, [heroSlides.length]);
 
   return (
     <section id="accueil" className="hero" ref={ref}>
@@ -35,7 +38,7 @@ export default function Hero() {
             transition={{ duration: 1.6, ease: "easeInOut" }}
           >
             <Image
-              src={heroSlides[index].src}
+              src={heroSlides[index % heroSlides.length].src}
               alt=""
               fill
               priority={index === 0}
@@ -117,12 +120,12 @@ export default function Hero() {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.5 }}
           >
-            0{index + 1} — {heroSlides[index].caption}
+            0{index + 1} — {heroSlides[index % heroSlides.length].caption}
           </motion.span>
         </AnimatePresence>
         <div className="hero-bars">
           {heroSlides.map((s, i) => (
-            <button key={s.src} aria-label={`Image ${i + 1}`} onClick={() => setIndex(i)} className="hero-bar">
+            <button key={i} aria-label={`Image ${i + 1}`} onClick={() => setIndex(i)} className="hero-bar">
               {i === index && <span key={index} className="hero-bar-fill" style={{ animationDuration: `${DURATION}ms` }} />}
             </button>
           ))}
@@ -131,7 +134,7 @@ export default function Hero() {
 
       <div className="hero-meta">
         <span>{site.address.street}</span>
-        <span>{site.hoursShort}</span>
+        <span>{hoursShort}</span>
       </div>
     </section>
   );

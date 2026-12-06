@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
 import Butterfly from "./Butterfly";
 
 /** Grande bannière parallax pour la soirée signature. */
-export default function NuitBlanche() {
+export default function NuitBlanche({ image }: { image: string }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
@@ -16,7 +16,7 @@ export default function NuitBlanche() {
   return (
     <motion.section className="nb" ref={ref} style={{ clipPath: clip }} aria-label="La Nuit Blanche">
       <motion.div className="nb-media" style={{ y }}>
-        <Image src="/images/nuit-blanche.jpg" alt="Soirée Nuit Blanche" fill sizes="100vw" />
+        <Image src={image} alt="Soirée Nuit Blanche" fill sizes="100vw" />
       </motion.div>
       <div className="nb-shade" />
       <div className="sparkles" aria-hidden="true">

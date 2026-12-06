@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
 import SplitText from "./SplitText";
 import Badge from "./Badge";
 
-export default function Experience() {
+export default function Experience({ main, secondary }: { main: string; secondary: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const yBig = useTransform(scrollYProgress, [0, 1], [60, -60]);
@@ -51,11 +51,11 @@ export default function Experience() {
         <div className="collage">
           <motion.div className="collage-big" style={{ y: yBig }}>
             <motion.div className="img-wrap" style={{ scale: scaleImg }}>
-              <Image src="/images/bar-salon-rouge.jpg" alt="Le salon du Papillon Blanc : banquettes en velours rouge et néons" fill sizes="(max-width: 860px) 90vw, 40vw" />
+              <Image src={main} alt="Le salon du Papillon Blanc : banquettes en velours rouge et néons" fill sizes="(max-width: 860px) 90vw, 40vw" />
             </motion.div>
           </motion.div>
           <motion.div className="collage-small" style={{ y: ySmall }}>
-            <Image src="/images/bar-comptoir.jpg" alt="Le comptoir du Papillon Blanc, verres suspendus et ampoules dorées" fill sizes="(max-width: 860px) 50vw, 20vw" />
+            <Image src={secondary} alt="Le comptoir du Papillon Blanc, verres suspendus et ampoules dorées" fill sizes="(max-width: 860px) 50vw, 20vw" />
           </motion.div>
           <Badge text="Le Papillon Blanc ✦ Lounge bar ✦ Liège ✦ " className="collage-badge" />
         </div>

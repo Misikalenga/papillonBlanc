@@ -1,8 +1,9 @@
 import { site } from "@/data/site";
+import type { Content } from "@/lib/types";
 import Reveal from "./Reveal";
 import SplitText from "./SplitText";
 
-export default function Contact() {
+export default function Contact({ info }: { info: Content["info"] }) {
   const q = encodeURIComponent(site.mapsQuery);
   return (
     <section id="contact" className="section">
@@ -29,23 +30,23 @@ export default function Contact() {
           <Reveal delay={0.25} className="info-block">
             <h3>Horaires</h3>
             <ul className="hours">
-              {site.hours.map((h) => (
-                <li key={h.days}>
+              {info.hours.map((h, i) => (
+                <li key={i}>
                   <span>{h.days}</span>
-                  <span className={h.time === "Fermé" ? "closed" : ""}>{h.time}</span>
+                  <span className={/^ferm/i.test(h.time.trim()) ? "closed" : ""}>{h.time}</span>
                 </li>
               ))}
             </ul>
           </Reveal>
 
-          {(site.phone || site.email || site.instagram || site.facebook) && (
+          {(info.phone || info.email || info.instagram || info.facebook) && (
             <Reveal delay={0.3} className="info-block">
               <h3>Contact</h3>
               <p className="contact-links">
-                {site.phone && <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>}
-                {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-                {site.instagram && <a href={site.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>}
-                {site.facebook && <a href={site.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>}
+                {info.phone && <a href={`tel:${info.phone.replace(/\s/g, "")}`}>{info.phone}</a>}
+                {info.email && <a href={`mailto:${info.email}`}>{info.email}</a>}
+                {info.instagram && <a href={info.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>}
+                {info.facebook && <a href={info.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>}
               </p>
             </Reveal>
           )}

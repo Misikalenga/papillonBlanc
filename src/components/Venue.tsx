@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
 import SplitText from "./SplitText";
 
 /** Grande photo réelle du lieu avec points interactifs. */
-export default function Venue() {
+export default function Venue({ image, showSpots }: { image: string; showSpots: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
@@ -31,7 +31,7 @@ export default function Venue() {
           <Reveal delay={0.2}>
             <p className="muted">
               Banquettes en velours rouge, néons, laser et notre léopard doré : voici le Papillon Blanc,
-              tel que vous le découvrirez. Survolez les points pour la visite.
+              tel que vous le découvrirez.{showSpots && " Survolez les points pour la visite."}
             </p>
           </Reveal>
         </div>
@@ -39,7 +39,7 @@ export default function Venue() {
         <motion.div className="venue-frame" ref={ref} style={{ clipPath: clip }}>
           <motion.div className="venue-img" style={{ scale }}>
             <Image
-              src="/images/bar-lounge-wide.jpg"
+              src={image}
               alt="Le salon du Papillon Blanc : banquettes en velours rouge, néons et léopard doré"
               fill
               sizes="(max-width: 1240px) 100vw, 1180px"
@@ -47,7 +47,7 @@ export default function Venue() {
           </motion.div>
           <div className="venue-shade" />
 
-          {venueSpots.map((s, i) => (
+          {showSpots && venueSpots.map((s, i) => (
             <button
               key={s.title}
               className={`spot ${active === i ? "is-active" : ""}`}

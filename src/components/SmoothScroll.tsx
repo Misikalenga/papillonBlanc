@@ -1,9 +1,12 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 export default function SmoothScroll() {
+  const pathname = usePathname();
   useEffect(() => {
+    if (pathname.startsWith("/admin")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ duration: 1.15, anchors: { offset: -70 } });
     let id = 0;
@@ -16,6 +19,6 @@ export default function SmoothScroll() {
       cancelAnimationFrame(id);
       lenis.destroy();
     };
-  }, []);
+  }, [pathname]);
   return null;
 }
