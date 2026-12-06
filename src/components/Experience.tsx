@@ -1,16 +1,18 @@
 "use client";
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { pillars, site } from "@/data/site";
+import { pillars } from "@/data/site";
 import Reveal from "./Reveal";
 import SplitText from "./SplitText";
-import Butterfly from "./Butterfly";
+import Badge from "./Badge";
 
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [80, -80]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [-6, 6]);
+  const yBig = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const ySmall = useTransform(scrollYProgress, [0, 1], [160, -140]);
+  const scaleImg = useTransform(scrollYProgress, [0, 1], [1.2, 1]);
 
   return (
     <section id="experience" className="section">
@@ -20,24 +22,23 @@ export default function Experience() {
             <p className="eyebrow">Welcome to Le Papillon Blanc</p>
           </Reveal>
           <h2 className="h2">
-            <SplitText text="Le Carré." />
+            <SplitText text="Velours." />
             <br />
-            <SplitText text="Les bulles." delay={0.1} />
+            <SplitText text="Cocktails." delay={0.1} />
             <br />
-            <SplitText text="La nuit." delay={0.2} className="italic" />
+            <SplitText text="Désir de nuit." delay={0.2} className="italic" />
           </h2>
           <Reveal delay={0.2}>
             <p className="lead">
-              Rue des Célestines, à deux pas de l&apos;agitation du Carré, une porte s&apos;ouvre sur un
-              écrin tout en douceur. Le Papillon Blanc, c&apos;est l&apos;adresse pour ralentir, trinquer et
-              laisser la soirée prendre son envol.
+              Rue des Célestines, au cœur du Carré, une porte s&apos;ouvre sur un écrin rouge et or.
+              Lumière basse, musique qui monte doucement, verres qui s&apos;entrechoquent :
+              ici, la nuit se savoure lentement… puis s&apos;emballe.
             </p>
           </Reveal>
           <Reveal delay={0.3}>
             <p className="muted">
-              Cocktails signature, champagne, musique choisie avec soin et un accueil qui fait la
-              différence. Pour un verre à deux, un afterwork entre collègues ou une nuit qui
-              s&apos;étire.
+              Un verre à deux, un afterwork qui déborde, un anniversaire au champagne ou une nuit
+              entière sur la piste : le Papillon Blanc se transforme avec vous.
             </p>
           </Reveal>
           <Reveal delay={0.4}>
@@ -47,16 +48,17 @@ export default function Experience() {
           </Reveal>
         </div>
 
-        <motion.div className="exp-visual" style={{ y }}>
-          <motion.div className="exp-frame" style={{ rotate }}>
-            <div className="exp-glow" />
-            <Butterfly className="exp-bf" id="exp" speed={2.8} />
-            <div className="exp-caption">
-              <span>{site.address.street}</span>
-              <span>{site.address.area}</span>
-            </div>
+        <div className="collage">
+          <motion.div className="collage-big" style={{ y: yBig }}>
+            <motion.div className="img-wrap" style={{ scale: scaleImg }}>
+              <Image src="/images/lounge-red.jpg" alt="Le lounge baigné de lumière rouge" fill sizes="(max-width: 860px) 90vw, 40vw" />
+            </motion.div>
           </motion.div>
-        </motion.div>
+          <motion.div className="collage-small" style={{ y: ySmall }}>
+            <Image src="/images/cocktail-pour.jpg" alt="Un cocktail versé au comptoir" fill sizes="(max-width: 860px) 50vw, 20vw" />
+          </motion.div>
+          <Badge text="Le Papillon Blanc ✦ Lounge bar ✦ Liège ✦ " className="collage-badge" />
+        </div>
       </div>
 
       <div className="container pillars">

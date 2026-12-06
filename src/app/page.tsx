@@ -4,6 +4,7 @@ import Marquee from "@/components/Marquee";
 import Experience from "@/components/Experience";
 import Nights from "@/components/Nights";
 import Menu from "@/components/Menu";
+import NuitBlanche from "@/components/NuitBlanche";
 import Gallery from "@/components/Gallery";
 import Reservation from "@/components/Reservation";
 import Contact from "@/components/Contact";
@@ -20,6 +21,7 @@ export default function Home() {
         <Marquee />
         <Experience />
         <Nights />
+        <NuitBlanche />
         <Menu />
         <Gallery />
         <Reservation />

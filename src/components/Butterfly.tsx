@@ -1,61 +1,58 @@
-type Props = { className?: string; speed?: number; id?: string };
+/**
+ * Papillon en trait doré, ailes en vraie 3D (CSS rotateY).
+ * Battement irrégulier : quelques battements puis repos, comme un vrai papillon.
+ */
+type Props = { size?: number; className?: string; delay?: number; speed?: number };
 
-function Wings({ gid }: { gid: string }) {
+function Wing() {
   return (
-    <>
-      <path
-        d="M100 72 C 84 26, 34 2, 14 22 C -2 40, 22 74, 100 80 Z"
-        fill={`url(#${gid}-up)`}
-        stroke="rgba(228,233,241,.7)"
-        strokeWidth=".8"
-      />
-      <path
-        d="M100 84 C 64 86, 26 104, 36 136 C 46 160, 86 132, 100 92 Z"
-        fill={`url(#${gid}-low)`}
-        stroke="rgba(228,233,241,.55)"
-        strokeWidth=".8"
-      />
-      <g stroke="rgba(174,183,197,.45)" strokeWidth=".6" fill="none">
-        <path d="M100 76 C 74 58, 48 34, 26 24" />
-        <path d="M100 76 C 70 66, 40 58, 14 44" />
-        <path d="M100 88 C 76 100, 56 116, 44 136" />
+    <svg viewBox="0 0 100 120" aria-hidden="true">
+      <g fill="currentColor" fillOpacity=".07" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
+        <path d="M1 52 C 6 26, 30 4, 64 3 C 90 2, 99 18, 92 34 C 86 48, 64 56, 40 58 C 24 59, 10 58, 1 56 Z" />
+        <path d="M1 62 C 18 62, 44 66, 58 80 C 72 94, 66 116, 48 116 C 34 116, 24 104, 16 92 C 10 82, 4 72, 1 66 Z" />
       </g>
-      <circle cx="44" cy="40" r="5" fill="rgba(255,255,255,.55)" />
-      <circle cx="58" cy="120" r="3.5" fill="rgba(255,255,255,.45)" />
-    </>
+      <g fill="none" stroke="currentColor" strokeWidth=".7" opacity=".7">
+        <path d="M8 50 C 14 30, 34 12, 62 10 C 82 9, 90 20, 85 32" />
+        <path d="M2 54 C 24 42, 46 22, 70 10" />
+        <path d="M2 55 C 30 50, 60 40, 88 30" />
+        <path d="M2 64 C 22 76, 36 92, 44 110" />
+        <path d="M2 63 C 28 70, 48 80, 60 92" />
+      </g>
+      <g fill="currentColor">
+        <circle cx="80" cy="14" r="2.2" />
+        <circle cx="88" cy="24" r="1.6" />
+        <circle cx="72" cy="9" r="1.3" />
+        <circle cx="50" cy="108" r="2" />
+        <circle cx="58" cy="100" r="1.4" />
+      </g>
+    </svg>
   );
 }
 
-export default function Butterfly({ className = "", speed = 1.8, id = "bf" }: Props) {
+export default function Butterfly({ size = 40, className = "", delay = 0, speed = 4 }: Props) {
   return (
-    <svg
-      className={`butterfly ${className}`}
-      viewBox="0 0 200 160"
+    <span
+      className={`bfly ${className}`}
       aria-hidden="true"
-      style={{ ["--flap" as string]: `${speed}s` }}
+      style={{
+        ["--size" as string]: `${size}px`,
+        ["--delay" as string]: `${delay}s`,
+        ["--speed" as string]: `${speed}s`,
+      }}
     >
-      <defs>
-        <linearGradient id={`${id}-up`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity=".95" />
-          <stop offset=".6" stopColor="#e4e9f1" stopOpacity=".7" />
-          <stop offset="1" stopColor="#aeb7c5" stopOpacity=".45" />
-        </linearGradient>
-        <linearGradient id={`${id}-low`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#ffffff" stopOpacity=".8" />
-          <stop offset="1" stopColor="#c2cad7" stopOpacity=".35" />
-        </linearGradient>
-      </defs>
-      <g className="wing wing-l">
-        <Wings gid={id} />
-      </g>
-      <g transform="translate(200 0) scale(-1 1)">
-        <g className="wing wing-r">
-          <Wings gid={id} />
-        </g>
-      </g>
-      <ellipse cx="100" cy="84" rx="3" ry="24" fill="#f3f5f9" />
-      <circle cx="100" cy="58" r="4" fill="#f3f5f9" />
-      <path d="M99 56 C 94 44, 88 38, 82 36 M101 56 C 106 44, 112 38, 118 36" stroke="#e4e9f1" strokeWidth="1" fill="none" />
-    </svg>
+      <span className="bfly-inner">
+        <span className="bfly-wing l">
+          <Wing />
+        </span>
+        <span className="bfly-wing r">
+          <Wing />
+        </span>
+        <svg className="bfly-body" viewBox="0 0 20 120">
+          <path d="M10 40 C 6 22, 2 14, 0 10 M10 40 C 14 22, 18 14, 20 10" stroke="currentColor" strokeWidth="1" fill="none" />
+          <ellipse cx="10" cy="62" rx="2.4" ry="26" fill="currentColor" />
+          <circle cx="10" cy="38" r="3" fill="currentColor" />
+        </svg>
+      </span>
+    </span>
   );
 }

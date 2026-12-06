@@ -23,7 +23,7 @@ export default function Nav() {
     <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
       <div className="nav-inner">
         <a href="#accueil" className="logo" aria-label={site.name}>
-          <Butterfly className="logo-bf" id="logo" speed={2.6} />
+          <Butterfly size={34} speed={5} />
           <span>
             <em>Le</em> Papillon Blanc
           </span>

@@ -9,7 +9,7 @@ export default function Footer() {
       </div>
       <div className="container footer-row">
         <div className="footer-brand">
-          <Butterfly className="logo-bf" id="foot" speed={3} />
+          <Butterfly size={28} speed={6} delay={1} />
           <span>© {new Date().getFullYear()} {site.name} · Liège</span>
         </div>
         <span className="muted">{site.address.street}, {site.address.city}</span>

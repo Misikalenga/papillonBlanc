@@ -1,17 +1,17 @@
 "use client";
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { nights, site } from "@/data/site";
 import Reveal from "./Reveal";
 import SplitText from "./SplitText";
-import Butterfly from "./Butterfly";
 
-function TiltCard({ night, index }: { night: (typeof nights)[number]; index: number }) {
+function NightCard({ night, index }: { night: (typeof nights)[number]; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
-  const rx = useSpring(useTransform(my, [0, 1], [10, -10]), { stiffness: 150, damping: 15 });
-  const ry = useSpring(useTransform(mx, [0, 1], [-10, 10]), { stiffness: 150, damping: 15 });
+  const rx = useSpring(useTransform(my, [0, 1], [8, -8]), { stiffness: 150, damping: 15 });
+  const ry = useSpring(useTransform(mx, [0, 1], [-8, 8]), { stiffness: 150, damping: 15 });
   const gx = useTransform(mx, (v) => `${v * 100}%`);
   const gy = useTransform(my, (v) => `${v * 100}%`);
 
@@ -19,17 +19,11 @@ function TiltCard({ night, index }: { night: (typeof nights)[number]; index: num
     <motion.article
       ref={ref}
       className="night-card"
-      style={{
-        rotateX: rx,
-        rotateY: ry,
-        ["--hue" as string]: night.hue,
-        ["--gx" as string]: gx,
-        ["--gy" as string]: gy,
-      }}
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      style={{ rotateX: rx, rotateY: ry, ["--gx" as string]: gx, ["--gy" as string]: gy }}
+      initial={{ opacity: 0, y: 80, clipPath: "inset(30% 0 0 0 round 18px)" }}
+      whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0 round 18px)" }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 1.1, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
       onPointerMove={(e) => {
         const r = ref.current!.getBoundingClientRect();
         mx.set((e.clientX - r.left) / r.width);
@@ -40,9 +34,8 @@ function TiltCard({ night, index }: { night: (typeof nights)[number]; index: num
         my.set(0.5);
       }}
     >
-      <div className="night-art">
-        <Butterfly className="night-bf" id={`n${index}`} speed={1.6 + index * 0.3} />
-      </div>
+      <Image src={night.image} alt={night.title} fill sizes="(max-width: 560px) 90vw, (max-width: 1024px) 45vw, 25vw" className="night-img" />
+      <div className="night-shade" />
       <div className="night-body">
         <span className="num">
           {night.n} / {night.day.toUpperCase()}
@@ -65,15 +58,15 @@ export default function Nights() {
           <h2 className="h2">
             <SplitText text="Quatre nuits." />
             <br />
-            <SplitText text="Une signature." delay={0.15} className="italic" />
+            <SplitText text="Mille tentations." delay={0.15} className="italic" />
           </h2>
           <Reveal delay={0.2}>
-            <p className="muted">{site.hoursShort}. Programme complet et dates spéciales sur nos réseaux.</p>
+            <p className="muted">{site.hoursShort}. Line-up, guests et dates spéciales annoncés sur nos réseaux.</p>
           </Reveal>
         </div>
         <div className="nights-grid">
           {nights.map((n, i) => (
-            <TiltCard key={n.n} night={n} index={i} />
+            <NightCard key={n.n} night={n} index={i} />
           ))}
         </div>
       </div>

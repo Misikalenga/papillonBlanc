@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { gallery } from "@/data/site";
-import Butterfly from "./Butterfly";
 
 export default function Gallery() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const trackRef = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   useEffect(() => {
     const measure = () => {
@@ -24,19 +24,19 @@ export default function Gallery() {
   const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section className="gallery" ref={ref} aria-label="Ambiance">
+    <section className="gallery" ref={ref} aria-label="Galerie">
       <div className="gallery-sticky">
         <div className="gallery-head container">
           <p className="eyebrow">L&apos;instant Papillon</p>
           <h2 className="h2">
-            Votre soirée <span className="italic">prend son envol.</span>
+            Ce qui se passe <span className="italic">au Papillon…</span>
           </h2>
         </div>
         <motion.div className="gallery-track" ref={trackRef} style={{ x }}>
           {gallery.map((g, i) => (
-            <figure key={g.title} className="g-card" style={{ ["--hue" as string]: g.hue }}>
+            <figure key={g.src} className={`g-card ${i % 2 ? "is-low" : ""}`}>
               <div className="g-art">
-                <Butterfly className="g-bf" id={`g${i}`} speed={2 + i * 0.4} />
+                <Image src={g.src} alt={g.title} fill sizes="(max-width: 860px) 75vw, 34vw" />
               </div>
               <figcaption>
                 <span className="num">0{i + 1}</span>

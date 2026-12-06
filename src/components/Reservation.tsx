@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { guestOptions, requestTypes } from "@/data/site";
 import Reveal from "./Reveal";
@@ -57,16 +58,19 @@ export default function Reservation() {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <section id="reservation" className="section section-alt">
+    <section id="reservation" className="section resa">
+      <div className="resa-bg" aria-hidden="true">
+        <Image src="/images/lounge-candles.jpg" alt="" fill sizes="100vw" />
+      </div>
       <div className="container split reverse">
         <div>
           <Reveal>
-            <p className="eyebrow">Tables · Anniversaires · Événements privés</p>
+            <p className="eyebrow">Tables · Bottle service · Événements privés</p>
           </Reveal>
           <h2 className="h2">
             <SplitText text="Votre soirée." />
             <br />
-            <SplitText text="Vos envies." delay={0.15} className="italic" />
+            <SplitText text="Vos désirs." delay={0.15} className="italic" />
           </h2>
           <Reveal delay={0.2}>
             <p className="lead">
@@ -85,7 +89,7 @@ export default function Reservation() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
               >
-                <Butterfly className="done-bf" id="done" speed={1} />
+                <span className="done-bf"><Butterfly size={110} speed={2.5} /></span>
                 <h3>Merci !</h3>
                 <p>Votre demande s&apos;est envolée. Nous vous recontactons très vite pour confirmer.</p>
                 <button className="btn btn-ghost" onClick={() => setStatus("idle")}>

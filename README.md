@@ -6,7 +6,9 @@ Built with **Next.js (App Router) · React · TypeScript · Framer Motion · Len
 
 ## Fonctionnalités
 
-- Hero animé : papillon SVG aux ailes battantes, particules lumineuses (canvas), papillons qui traversent l'écran, parallax au scroll
+- Hero plein écran : diaporama photo (effet Ken Burns), faisceaux de lumière rouge/or, bokeh et étincelles (canvas), parallax
+- Papillon emblème en trait doré, ailes animées en 3D
+- Bannière « Nuit Blanche » en parallax avec étincelles, collage photo et badge rotatif
 - Titres révélés mot par mot, apparitions au scroll, défilement fluide (Lenis)
 - Bandeau défilant, cartes « soirées » avec effet 3D au survol
 - Carte des boissons à onglets animés
@@ -36,3 +38,10 @@ Pour recevoir les demandes par e-mail, branche un service comme [Resend](https:/
 ## Déploiement
 
 Le plus simple : importer le dépôt sur [Vercel](https://vercel.com/new).
+
+## Photos
+
+Photos d'illustration issues d'[Unsplash](https://unsplash.com/license) (libres d'utilisation) : Alex Voulgaris, Pim Myten, ysla oliveira,
+Shalom Ejiofor, Louis Hansel, Khanh Do, Desiray Green, M.S. Meeuwesen, Kateryna Hliznitsova, Alexander Naglestad,
+Aleksandr Popov, tommao wang, Yanhao Fang, Efe Kurnaz.
+À remplacer idéalement par de vraies photos du bar (mêmes noms de fichiers dans `public/images`).
